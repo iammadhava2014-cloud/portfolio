@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="View the VNSNY Home Healthcare Command Center project presentation." />
+  <title>VNSNY Project Presentation | Srinivasa Channappa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=16" />
+</head>
+<body class="vnsny-flow-page">
+  <main class="vnsny-flow-viewer vnsny-presentation-viewer">
+    <a class="project-back" href="project.html?id=vnsny-command-center"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><line x1="20" y1="12" x2="5" y2="12"/><polyline points="11,6 5,12 11,18"/></svg>Back to VNSNY case study</a>
+    <header class="vnsny-flow-viewer-heading">
+      <p class="section-number"><span aria-hidden="true"></span>VNSNY · Home Healthcare</p>
+      <h1>Full Project Presentation</h1>
+      <p>View the 104-slide Command Center presentation.</p>
+    </header>
+    <div class="vnsny-presentation-local-note" id="localViewerNote" role="status" hidden>
+      <strong>Online preview unavailable on localhost.</strong>
+      <span>Microsoft’s viewer must be able to access this presentation from a public URL. The view-only preview will be available when the portfolio is hosted publicly.</span>
+    </div>
+    <iframe class="vnsny-presentation-frame" id="presentationFrame" title="VNSNY Command Center PowerPoint presentation" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  </main>
+  <script>
+    const localHosts = ['localhost', '127.0.0.1', '::1'];
+    const isLocal = localHosts.includes(window.location.hostname);
+    const deckUrl = new URL('assets/VNSNY-Command-Center.pptx', window.location.href);
+    const viewer = new URL('https://view.officeapps.live.com/op/embed.aspx');
+    viewer.searchParams.set('src', deckUrl.href);
+
+    if (isLocal) {
+      document.getElementById('localViewerNote').hidden = false;
+      document.getElementById('presentationFrame').hidden = true;
+    } else {
+      document.getElementById('presentationFrame').src = viewer.href;
+    }
+  </script>
+</body>
+</html>

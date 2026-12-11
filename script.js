@@ -24,12 +24,10 @@ document.querySelectorAll('.main-nav a, .hero-actions a, .process-callout a, .ex
 // Clicking the card gives a small prototype affordance; detailed project pages can be connected later.
 const toast = document.getElementById('toast');
 let toastTimer;
-document.querySelectorAll('.project-card, .cap-card').forEach(card => {
+document.querySelectorAll('.cap-card').forEach(card => {
   card.setAttribute('tabindex', '0');
   const show = () => {
-    toast.textContent = card.classList.contains('project-card')
-      ? 'Project interaction ready — connect the case-study page in the next prototype iteration.'
-      : 'Capability interaction ready — connect the detail view when the content is defined.';
+    toast.textContent = 'Capability interaction ready — connect the detail view when the content is defined.';
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);

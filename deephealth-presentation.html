@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="View the 117-slide DeepHealth Patient Portal UI mockup presentation." />
+  <title>DeepHealth Mockup Flow | Srinivasa Channappa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18" />
+</head>
+<body class="vnsny-flow-page deephealth-deck-page">
+  <main class="vnsny-flow-viewer vnsny-presentation-viewer">
+    <a class="project-back" href="project.html?id=deephealth-scheduling"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><line x1="20" y1="12" x2="5" y2="12"/><polyline points="11,6 5,12 11,18"/></svg>Back to DeepHealth case study</a>
+    <header class="vnsny-flow-viewer-heading deephealth-deck-heading">
+      <p class="section-number"><span aria-hidden="true"></span>DeepHealth · Patient Portal</p>
+      <h1>Complete Mockup Flow</h1>
+      <p>117-slide Patient Portal UI presentation · view-only preview</p>
+    </header>
+    <div class="vnsny-presentation-local-note" id="localViewerNote" role="status" hidden>
+      <strong>Online preview unavailable on localhost.</strong>
+      <span>Microsoft’s Office viewer needs to access this deck from a public URL. The read-only presentation will load here after the portfolio is hosted publicly.</span>
+    </div>
+    <iframe class="vnsny-presentation-frame" id="presentationFrame" title="DeepHealth Patient Portal UI mockup presentation, 117 slides" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  </main>
+  <script>
+    const localHosts = ['localhost', '127.0.0.1', '::1'];
+    const isLocal = localHosts.includes(window.location.hostname);
+    const deckUrl = new URL('assets/DeepHealth-Patient-Portal-Mockups.pptx', window.location.href);
+    const viewerUrl = new URL('https://view.officeapps.live.com/op/embed.aspx');
+    viewerUrl.searchParams.set('src', deckUrl.href);
+
+    if (isLocal) {
+      document.getElementById('localViewerNote').hidden = false;
+      document.getElementById('presentationFrame').hidden = true;
+    } else {
+      document.getElementById('presentationFrame').src = viewerUrl.href;
+    }
+  </script>
+</body>
+</html>
